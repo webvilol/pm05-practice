@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Админ-панель</h1>
+<p>Всего заявок: {{ total }}</p>
+
+<form method="get" class="filters">
+  <label>Статус
+    <select name="status" onchange="this.form.submit()">
+      <option value="">Все</option>
+      {% for s in ['new','in_progress','enrolled','rejected'] %}
+        <option value="{{ s }}" {% if status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </label>
+</form>
+
+<table class="table">
+  <thead><tr><th>№</th><th>Студент</th><th>Курс</th><th>Старт</th><th>Оплата</th><th>Статус</th><th>Действие</th></tr></thead>
+  <tbody>
+  {% for r in requests %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.student_name }}</td>
+      <td>{{ r.course_title }}</td>
+      <td>{{ r.start_date }}</td>
+      <td>{{ r.payment_method }}</td>
+      <td><span class="status status-{{ r.status }}">{{ r.status }}</span></td>
+      <td>
+        <form method="post" action="{{ url_for('admin.change_status', req_id=r.id) }}">
+          <select name="status">
+            {% if r.status == 'new' %}
+              <option value="in_progress">В обработке</option>
+              <option value="rejected">Отклонена</option>
+            {% elif r.status == 'in_progress' %}
+              <option value="enrolled">Зачислен</option>
+              <option value="rejected">Отклонена</option>
+            {% else %}
+              <option value="">—</option>
+            {% endif %}
+          </select>
+          <button type="submit" class="btn btn-sm">OK</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% if pages > 1 %}
+<nav class="pagination">
+  {% for p in range(1, pages + 1) %}
+    <a href="?status={{ status }}&page={{ p }}" class="{% if p == page %}active{% endif %}">{{ p }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+{% endblock %}

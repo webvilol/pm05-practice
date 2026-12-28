@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Новая заявка</h1>
+<form method="post" class="form">
+  <label>Курс
+    <select name="course_id" required>
+      <option value="">— выберите —</option>
+      {% for c in courses %}
+        <option value="{{ c.id }}" {% if form.course_id == c.id|string %}selected{% endif %}>{{ c.title }}</option>
+      {% endfor %}
+    </select>
+    {% if errors.course_id %}<span class="err">{{ errors.course_id }}</span>{% endif %}
+  </label>
+  <label>Формат
+    <select name="format" required>
+      <option value="online">Онлайн</option>
+      <option value="offline">Офлайн</option>
+      <option value="hybrid">Гибрид</option>
+    </select>
+    {% if errors.format %}<span class="err">{{ errors.format }}</span>{% endif %}
+  </label>
+  <label>Дата старта
+    <input type="date" name="start_date" value="{{ form.start_date or '' }}" required>
+    {% if errors.start_date %}<span class="err">{{ errors.start_date }}</span>{% endif %}
+  </label>
+  <label>Оплата
+    <select name="payment_method" required>
+      <option value="card">Карта</option>
+      <option value="sbp">СБП</option>
+      <option value="installment">Рассрочка</option>
+    </select>
+    {% if errors.payment_method %}<span class="err">{{ errors.payment_method }}</span>{% endif %}
+  </label>
+  <label>Комментарий
+    <textarea name="comment" maxlength="500">{{ form.comment or '' }}</textarea>
+    {% if errors.comment %}<span class="err">{{ errors.comment }}</span>{% endif %}
+  </label>
+  <button type="submit" class="btn">Создать заявку</button>
+</form>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Регистрация</h1>
+<form method="post" class="form" novalidate>
+    <label>Логин
+  <input name="login" id="loginInput" value="{{ form.login or '' }}" required autocomplete="username">
+  <span class="hint" id="loginHint" aria-live="polite"></span>
+  {% if errors.login %}<span class="err">{{ errors.login }}</span>{% endif %}
+</label>
+  <label>Пароль
+    <input type="password" name="password" required>
+    {% if errors.password %}<span class="err">{{ errors.password }}</span>{% endif %}
+  </label>
+  <label>Повтор пароля
+    <input type="password" name="password2" required>
+    {% if errors.password2 %}<span class="err">{{ errors.password2 }}</span>{% endif %}
+  </label>
+  <label>ФИО
+    <input name="full_name" value="{{ form.full_name or '' }}" required>
+    {% if errors.full_name %}<span class="err">{{ errors.full_name }}</span>{% endif %}
+  </label>
+  <label>Телефон
+    <input name="phone" value="{{ form.phone or '' }}" required>
+    {% if errors.phone %}<span class="err">{{ errors.phone }}</span>{% endif %}
+  </label>
+  <label>Email
+    <input type="email" name="email" value="{{ form.email or '' }}" required>
+    {% if errors.email %}<span class="err">{{ errors.email }}</span>{% endif %}
+  </label>
+  <button type="submit" class="btn">Зарегистрироваться</button>
+</form>
+<p>Уже есть аккаунт? <a href="{{ url_for('auth.login') }}">Войти</a></p>
+{% endblock %}

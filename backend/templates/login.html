@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<section class="slider" aria-roledescription="carousel" aria-label="Курсы онлайн-школы экономики">
+  <div class="slider__track" id="sliderTrack">
+    <div class="slider__slide">
+      <img src="{{ url_for('static', filename='img/slide1.jpg') }}" alt="Курс «Экономика для начинающих»" loading="lazy">
+      <div class="slider__caption">Экономика для начинающих</div>
+    </div>
+    <div class="slider__slide">
+      <img src="{{ url_for('static', filename='img/slide2.jpg') }}" alt="Курс «Финансовый анализ»" loading="lazy">
+      <div class="slider__caption">Финансовый анализ</div>
+    </div>
+    <div class="slider__slide">
+      <img src="{{ url_for('static', filename='img/slide3.jpg') }}" alt="Курс «Микроэкономика»" loading="lazy">
+      <div class="slider__caption">Микроэкономика</div>
+    </div>
+    <div class="slider__slide">
+      <img src="{{ url_for('static', filename='img/slide4.jpg') }}" alt="Онлайн-обучение в удобном темпе" loading="lazy">
+      <div class="slider__caption">Учитесь в удобном темпе</div>
+    </div>
+  </div>
+
+  <button class="slider__btn slider__btn--prev" id="sliderPrev" type="button" aria-label="Предыдущий слайд">‹</button>
+  <button class="slider__btn slider__btn--next" id="sliderNext" type="button" aria-label="Следующий слайд">›</button>
+
+  <div class="slider__dots" id="sliderDots" role="tablist" aria-label="Выбор слайда"></div>
+</section>
+
+<h1>Вход</h1>
+{% if error %}<div class="alert alert-error">{{ error }}</div>{% endif %}
+<form method="post" class="form">
+  <label>Логин <input name="login" value="{{ login }}" required></label>
+  <label>Пароль <input type="password" name="password" required></label>
+  <button type="submit" class="btn">Войти</button>
+</form>
+<p>Нет аккаунта? <a href="{{ url_for('auth.register') }}">Зарегистрироваться</a></p>
+{% endblock %}
